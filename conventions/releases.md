@@ -24,7 +24,9 @@ Each versioned repository follows these rules. The Git and PR rules are in
 ## Flow
 
 1. Every push to `develop` runs the shared [release-please workflow](../.github/workflows/release-please.yml)
-   with `target-branch: develop`. A PR into `main` can only come from `develop`, so release-please never targets `main`.
+   with `target-branch: develop`. Releases are cut from `develop` so they never wait for a promotion to `main`
+   (a `main` that is not promoted never releases), the release PR goes through the same flow as every other change,
+   and every versioned repository works the same way.
 2. It keeps one PR open on `develop`, titled `chore: release X.Y.Z`, with the changelog and `version.txt`.
 3. Merging that PR tags `vX.Y.Z` on `develop` and creates the GitHub Release, marked Latest.
 4. The repository's release jobs (they run only when `release_created` is `true`) build the files from the tag.
