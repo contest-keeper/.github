@@ -6,6 +6,13 @@ The organizer prepares USB sticks that boot a locked contest environment. Each s
 in and what was submitted to a server. The server compares those reports with the contest on the judge
 and flags submissions that did not come from a contest machine.
 
+<p align="center">
+  <a href="https://github.com/contest-keeper/ck-forge/releases/latest">Download Keeper Forge</a> ·
+  <a href="#how-it-fits">How it fits</a> ·
+  <a href="#repositories">Repositories</a> ·
+  <a href="https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md">Contributing</a>
+</p>
+
 ## How it fits
 
 ```mermaid
