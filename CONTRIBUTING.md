@@ -55,9 +55,9 @@ Commits inside a branch can be anything.
 
 ## Releases
 
-Each repository is versioned with [SemVer](https://semver.org). Releases are cut by
-release-please: it keeps a release PR open with the changelog built from `feat` and `fix`
-commits, and merging that PR tags the version and runs the release pipeline.
+Versions follow [SemVer](https://semver.org) and are cut by release-please from `develop`: a release PR
+`chore: release X.Y.Z` stays open, and merging it tags the version and publishes the release.
+The rules, file names and checklist are in [conventions/releases.md](conventions/releases.md).
 
 ## Code
 

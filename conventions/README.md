@@ -14,6 +14,7 @@ These apply to every Contest Keeper repository. Git, PR and release rules are in
 | [agents.md](agents.md) | House rules for people and agents (copied into each `AGENTS.md`) |
 | [security.md](security.md) | Secrets, personal data, logging, dependencies |
 | [docs.md](docs.md) | READMEs, comments, decision records |
+| [releases.md](releases.md) | Versions, tags, release flow and release files |
 
 ## The short version
 
