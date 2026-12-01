@@ -52,7 +52,9 @@ Every release has `SHA256SUMS.txt` and a signed build provenance attestation for
 ## New versioned repository
 
 - `release-please-config.json`: `release-type` `simple`, `bump-minor-pre-major` `true`, `include-component-in-tag`
-  `false`, `initial-version` `0.1.0`.
+  `false`, `initial-version` `0.1.0`, all under `packages` for `"."`.
+- `.release-please-manifest.json`: exactly `{}` for a repository that has never been released (release-please reads
+  it, and it fails when the file is missing; a manifest with a version in it would count that version as released).
 - `version.txt`.
 - `.github/workflows/release.yml`: runs on push to `develop`, calls the shared `release-please.yml` with
   `target-branch: develop` and the secret `RELEASE_PLEASE_TOKEN`.

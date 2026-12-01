@@ -8,7 +8,7 @@ Reply in English. Read first: [lanes/README.md](lanes/README.md) (rules 1 to 14)
 
 1. Clone the repos next to each other in one workspace folder, for example `~/projects/ck-wt/`:
    `ck-os`, `ck-forge`, `ck-protocol`, `ck-hub`, `ck-infra`, `ck-website`, `.github` (all under `github.com/contest-keeper`).
-2. Copy `docs/lanes/*.md` from this repo into the workspace folder (they are the lane checklists; the old Windows paths in them map to your workspace folder, worktrees go in a sibling folder such as `ck-wt-worktrees/`).
+2. Create a `lanes/` folder in the workspace folder and copy `docs/lanes/*.md` from this repo into it (they are the lane checklists; the old Windows paths in them map to your workspace folder, worktrees go in a sibling folder such as `ck-wt-worktrees/`).
 3. Log in with `gh auth login` (the account that commits, pushes and merges). Set repo-local `user.name` and `user.email` in each repo, never `--global`.
 4. Windows-only work (packaged-VM tests, Windows write tests, parity tests) needs a Windows machine; the macOS write test needs a Mac and a stick.
 5. Start the orchestrator session in the workspace folder and tell it to read this file.
@@ -23,6 +23,13 @@ Reply in English. Read first: [lanes/README.md](lanes/README.md) (rules 1 to 14)
 | L4 | `.github`, ck-website, workspace docs | [L4-process-and-housekeeping.md](lanes/L4-process-and-housekeeping.md), [findings](lanes/L4-findings.md) |
 | L5 | Forge on macOS (done) | [L5-forge-macos.md](lanes/L5-forge-macos.md) |
 | L7 | UI walkthrough (done) | [L7-ui-findings.md](lanes/L7-ui-findings.md) |
+| L8 | ck-os crates | `sessions/parallel/L8-ck-os-crates.md` |
+| L9 | ck-os image: Mint and Fedora profiles, dm-verity | `sessions/parallel/L9-ck-os-image.md` |
+| L10 | ck-forge egui, updater, macOS extras | `sessions/parallel/L10-ck-forge-egui.md` |
+| L11 | Process and the final test checklist | `sessions/parallel/L11-process-and-checklist.md` |
+
+The L8 to L11 files are not in any repository yet. They live in the old workspace's `sessions/parallel/` (with `ORCHESTRATOR.md` and `README.md`). On a new
+machine copy that whole folder into the workspace folder next to `lanes/` before starting these lanes.
 
 A session never edits a repo another lane owns; cross-lane needs go under "Requests" in the owner's lane file.
 

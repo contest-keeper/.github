@@ -62,8 +62,9 @@ the source offer text (`SOURCE-OFFER.txt`, built from the profile's `SOURCE-OFFE
 (`verity-and-signed-uki.md` describes the design). On a laptop with Secure Boot **on**:
 
 1. Boot the stick once. The firmware or shim shows a "Security violation" or the MOK manager (blue screen): this is expected before enrolment.
-2. Enrol the key: from the stick's admin shell run `mokutil --import <cert>` (the doc gives the exact path), set a one-time password, reboot, choose "Enroll MOK" in the blue
-   screen, enter the password, reboot.
+2. Enrol the key from a trusted environment, not from the protected stick (it stops at the violation and has no shell): boot the laptop from a stock Linux live USB
+   that Secure Boot accepts, or from the unprotected fallback image, copy the certificate there (the doc gives the path), run `sudo mokutil --import <cert>`, set a
+   one-time password, reboot, choose "Enroll MOK" in the blue screen, enter the password, reboot.
 3. Boot the stick again. Expected: it boots to the desktop; `mokutil --list-enrolled` shows the Contest Keeper key; `cat /proc/cmdline` contains `roothash=`;
    `cat /sys/kernel/security/lockdown` shows `[integrity]`.
 4. Repeat on a second laptop to measure the per-laptop cost (decision 15 accepts one enrolment per laptop). Note how long it took.
@@ -75,8 +76,10 @@ the source offer text (`SOURCE-OFFER.txt`, built from the profile's `SOURCE-OFFE
 **Needs** L9 R2.2a to R2.2d merged (read-only root, verity hash tree, signed UKI, qemu-smoke tamper test). On a laptop with the key enrolled (OS-4):
 
 1. Write the protected image to a stick. Boot it: desktop as in OS-1. `lsblk` and `veritysetup status` show the root as a verity device.
-2. Tamper with it: plug the stick into another Linux machine, flip one byte inside the root partition (for example
-   `printf '\x00' | sudo dd of=/dev/sdX2 bs=1 seek=1048576 conv=notrunc`; the doc gives the exact partition). Do not touch the boot partition.
+2. Tamper with it: plug the stick into another Linux machine, invert one byte inside the root partition, so it always changes (for example
+   `b=$(sudo dd if=/dev/sdX2 bs=1 skip=1048576 count=1 2>/dev/null | od -An -tu1 | tr -d ' ')`, then
+   `printf "\x$(printf '%02x' $((b ^ 255)))" | sudo dd of=/dev/sdX2 bs=1 seek=1048576 conv=notrunc`;
+   the doc gives the exact partition and a block the boot reads). Do not touch the boot partition.
 3. Boot the stick again. Expected: it does **not** reach the desktop; the console shows a dm-verity corruption or "verification failed" error and the boot stops (or reboots).
 4. Write a fresh copy and confirm it boots again. Then write the **unprotected fallback** image (the build keeps the ability) and confirm it boots on a laptop without the key.
 
