@@ -28,6 +28,8 @@ jobs:
           repository: contest-keeper/.github
           ref: main
           path: shared
+          sparse-checkout: conventions/agents.md
+          sparse-checkout-cone-mode: false
       - name: Compare the shared block
         env:
           AGENTS_FILE: ${{ inputs.agents-file }}
