@@ -29,7 +29,7 @@ jobs:
       # Installs the toolchain pinned in rust-toolchain.toml, once, instead of a floating stable
       # that rustup would replace with the pin on the first cargo call.
       - run: rustup toolchain install --profile minimal
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo fmt --all --check
       - name: Start PostgreSQL for the store tests
         if: inputs.postgres
@@ -55,7 +55,7 @@ jobs:
           docker exec ck-test-db pg_isready -h 127.0.0.1 -U postgres -d ckhub
       - name: Install cargo-nextest
         if: inputs.nextest
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with:
           tool: nextest
       - run: cargo test --locked --all-features
@@ -70,4 +70,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: EmbarkStudios/cargo-deny-action@v2
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
