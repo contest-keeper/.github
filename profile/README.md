@@ -31,14 +31,15 @@ flowchart LR
 | [ck-forge](https://github.com/contest-keeper/ck-forge) | Prepares the USB sticks: contest profile, image, writing | Rust |
 | [ck-hub](https://github.com/contest-keeper/ck-hub) | Server and dashboard for organizers | Rust |
 | [ck-protocol](https://github.com/contest-keeper/ck-protocol) | Shared code: settings format, events, signing | Rust |
-| [ck-infra](https://github.com/contest-keeper/ck-infra) | Deployment: Terraform, Azure and Docker Compose | Terraform |
+| [ck-infra](https://github.com/contest-keeper/ck-infra) | Deployment to Azure: Terraform and deploy workflows | Terraform |
 | [ck-website](https://github.com/contest-keeper/ck-website) | Website and download page | Svelte |
 
 ## Where it stands
 
-Work in progress. Today the Hub shows every stick with its last heartbeat, and it follows Codeforces and
-vJudge contests and matches their submissions to the stick events. Watching Kilonova, contestant login and
-submission capture on the stick are not built yet, and real contest hardware has not been tested.
+Work in progress. Today a stick reports heartbeats and the contestant's Codeforces and vJudge sign-ins and
+submissions. The Hub shows every stick, follows Codeforces and vJudge contests, matches their submissions to
+the stick events, and lets organizers send sticks messages and commands. Kilonova is not watched yet, and real
+contest hardware has not been tested.
 
 ## Get started
 
