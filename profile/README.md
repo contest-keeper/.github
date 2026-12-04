@@ -7,7 +7,7 @@ in and what was submitted to a server. The server compares those reports with th
 and flags submissions that did not come from a contest machine.
 
 <p align="center">
-  <a href="https://github.com/contest-keeper/ck-forge/releases/latest">Download Keeper Forge</a> ·
+  <a href="https://github.com/contest-keeper/ck-forge/releases/tag/dev">Download Keeper Forge (preview)</a> ·
   <a href="#how-it-fits">How it fits</a> ·
   <a href="#repositories">Repositories</a> ·
   <a href="https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md">Contributing</a>
@@ -17,10 +17,12 @@ and flags submissions that did not come from a contest machine.
 
 ```mermaid
 flowchart LR
-    Forge["Keeper Forge<br/>settings, image, write"] -->|writes the stick| Stick["USB stick<br/>Keeper OS + ck-agent"]
-    Stick -->|signed heartbeats and events| Hub["Keeper Hub"]
-    Judge["Judge<br/>Codeforces, vJudge"] -->|submissions| Hub
-    Forge -->|registers sticks| Hub
+    Forge["Keeper Forge"] -->|writes| Stick["USB stick<br/>Keeper OS + ck-agent"]
+    Forge -->|registers sticks| Hub["Keeper Hub"]
+    Stick -->|signed reports| Hub
+    Hub -->|commands| Stick
+    Stick -->|submissions| Judge["Judge<br/>Codeforces, vJudge"]
+    Judge -->|submission list| Hub
 ```
 
 ## Repositories
@@ -31,21 +33,29 @@ flowchart LR
 | [ck-forge](https://github.com/contest-keeper/ck-forge) | Prepares the USB sticks: contest profile, image, writing | Rust |
 | [ck-hub](https://github.com/contest-keeper/ck-hub) | Server and dashboard for organizers | Rust |
 | [ck-protocol](https://github.com/contest-keeper/ck-protocol) | Shared code: settings format, events, signing | Rust |
-| [ck-infra](https://github.com/contest-keeper/ck-infra) | Deployment: Terraform, Azure and Docker Compose | Terraform |
+| [ck-infra](https://github.com/contest-keeper/ck-infra) | Deployment to Azure: Terraform and deploy workflows | Terraform |
 | [ck-website](https://github.com/contest-keeper/ck-website) | Website and download page | Svelte |
 
 ## Where it stands
 
-Work in progress. Today the Hub shows every stick with its last heartbeat, and it follows Codeforces and
-vJudge contests and matches their submissions to the stick events. Watching Kilonova, contestant login and
-submission capture on the stick are not built yet, and real contest hardware has not been tested.
+Work in progress. Today a stick reports heartbeats and the contestant's Codeforces and vJudge sign-ins and
+submissions. The Hub shows every stick, follows Codeforces and vJudge contests, matches their submissions to
+the stick events, and lets organizers send sticks messages and commands.
+
+Known limits: nothing has been tested end to end on real contest hardware, Kilonova is not watched, there is
+no production Hub yet, and Keeper Forge can only be downloaded as an unsigned preview of `develop`.
+
+Sticks record the screen and open the HTTPS traffic to the allowed sites. Read
+[what a stick records and sends](https://github.com/contest-keeper/ck-os/blob/develop/README.md#security-and-privacy) before using
+them with contestants.
 
 ## Get started
 
-- Organizers: install [Keeper Forge](https://github.com/contest-keeper/ck-forge/releases/latest) and
-  deploy the Hub with [ck-infra](https://github.com/contest-keeper/ck-infra).
+- Organizers: deploy the Hub with [ck-infra](https://github.com/contest-keeper/ck-infra), then install the
+  [Keeper Forge preview](https://github.com/contest-keeper/ck-forge/blob/develop/README.md#download).
 - Contributors: read the [contribution guide](https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md)
   and the [code conventions](https://github.com/contest-keeper/.github/tree/main/conventions).
 - Vulnerabilities: use the [security policy](https://github.com/contest-keeper/.github/blob/main/SECURITY.md).
+- Contact for privacy, security, legal matters and abuse: [support@contestkeeper.com](mailto:support@contestkeeper.com).
 
 All repositories are licensed under Apache 2.0.
