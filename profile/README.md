@@ -56,5 +56,6 @@ them with contestants.
 - Contributors: read the [contribution guide](https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md)
   and the [code conventions](https://github.com/contest-keeper/.github/tree/main/conventions).
 - Vulnerabilities: use the [security policy](https://github.com/contest-keeper/.github/blob/main/SECURITY.md).
+- Contact for privacy, security, legal matters and abuse: [support@contestkeeper.com](mailto:support@contestkeeper.com).
 
 All repositories are licensed under Apache 2.0.
