@@ -46,13 +46,13 @@ Known limits: nothing has been tested end to end on real contest hardware, Kilon
 no production Hub yet, and Keeper Forge can only be downloaded as an unsigned preview of `develop`.
 
 Sticks record the screen and open the HTTPS traffic to the allowed sites. Read
-[what a stick records and sends](https://github.com/contest-keeper/ck-os#security-and-privacy) before using
+[what a stick records and sends](https://github.com/contest-keeper/ck-os/blob/develop/README.md#security-and-privacy) before using
 them with contestants.
 
 ## Get started
 
 - Organizers: deploy the Hub with [ck-infra](https://github.com/contest-keeper/ck-infra), then install the
-  [Keeper Forge preview](https://github.com/contest-keeper/ck-forge#download).
+  [Keeper Forge preview](https://github.com/contest-keeper/ck-forge/blob/develop/README.md#download).
 - Contributors: read the [contribution guide](https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md)
   and the [code conventions](https://github.com/contest-keeper/.github/tree/main/conventions).
 - Vulnerabilities: use the [security policy](https://github.com/contest-keeper/.github/blob/main/SECURITY.md).
