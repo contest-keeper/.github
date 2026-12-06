@@ -12,6 +12,11 @@ on:
         required: false
         default: AGENTS.md
         type: string
+      shared-ref:
+        description: Commit or branch of contest-keeper/.github whose conventions/agents.md is the reference. Pin it to the commit the caller pins this workflow at, so the rules do not move under it.
+        required: false
+        default: main
+        type: string
 
 permissions:
   contents: read
@@ -26,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: contest-keeper/.github
-          ref: main
+          ref: ${{ inputs.shared-ref }}
           path: shared
           sparse-checkout: conventions/agents.md
           sparse-checkout-cone-mode: false
