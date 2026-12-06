@@ -53,8 +53,11 @@ jobs:
               echo "unique=${version}"
               echo "list<<EOF"
               echo "type=raw,value=${version}"
-              echo "type=raw,value=${version%.*}"
-              echo "type=raw,value=latest"
+              # A pre-release such as 1.0.0-rc.1 gets its own tag only: no 1.0.0-rc and no latest.
+              if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                echo "type=raw,value=${version%.*}"
+                echo "type=raw,value=latest"
+              fi
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
           else
