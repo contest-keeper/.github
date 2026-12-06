@@ -1,6 +1,7 @@
 <img src="logo.svg" width="96" alt="Contest Keeper">
 
-Contest Keeper helps contest organizers check that submissions are genuine: written by the contestant, without AI.
+Contest Keeper helps contest organizers compare what the judge shows with what their contest computers reported. It
+gives a person evidence to look at; it does not prove who wrote a solution or that no AI was used.
 
 The organizer prepares USB sticks that boot a locked contest environment. Each stick reports who logged
 in and what was submitted to a server. The server compares those reports with the contest on the judge
@@ -44,6 +45,10 @@ the stick events, and lets organizers send sticks messages and commands.
 
 Known limits: nothing has been tested end to end on real contest hardware, Kilonova is not watched, there is
 no production Hub yet, and Keeper Forge can only be downloaded as an unsigned preview of `develop`.
+
+Limits of what it can show: whoever holds a stick can forge its reports, a contestant who never logs in on the stick is
+not compared, and a submission from another device is only noticed when the judge lists it. A missing warning does not
+mean there was no cheating.
 
 Sticks record the screen and open the HTTPS traffic to the allowed sites. Read
 [what a stick records and sends](https://github.com/contest-keeper/ck-os/blob/develop/README.md#security-and-privacy) before using

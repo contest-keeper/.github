@@ -6,7 +6,6 @@ Part of Contest Keeper (github.com/contest-keeper). Read these before changing a
 
 - Code conventions: https://github.com/contest-keeper/.github/tree/main/conventions
 - Branches, commits, PRs, releases: https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md
-- The plan and shared context: `plan/` in the ck-website repository (`plan/context.md` first)
 
 ## Rules
 

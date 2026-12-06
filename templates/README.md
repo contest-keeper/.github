@@ -43,7 +43,7 @@ Keep the copies identical; change them here first.
 | File | Goes to |
 |---|---|
 | `release.yml` | `.github/workflows/release.yml` |
-| `release-please-config.json` | root; set `release-type` (`rust`, `node` or `simple`) |
+| `release-please-config.json` | root; `simple` by default (see `conventions/releases.md`) |
 | `.release-please-manifest.json` | root |
 
 After copying, add the `cargo` or `npm` ecosystem to `.github/dependabot.yml`, and add the new CI

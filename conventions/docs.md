@@ -23,7 +23,7 @@ Crates and packages with their own folder get a short README too.
 ## Decision records
 
 Choices that are hard to undo (language, protocol format, crypto, storage) get a decision record in
-`ck-website/decisions/NNN-short-title.md`: context, decision, consequences. Never edit an accepted
+`docs/decisions/NNN-short-title.md` of the repository it concerns: context, decision, consequences. Never edit an accepted
 record; write a new one that replaces it.
 
 ## Writing style
