@@ -8,11 +8,18 @@ in and what was submitted to a server. The server compares those reports with th
 and flags submissions that did not come from a contest machine.
 
 <p align="center">
-  <a href="https://github.com/contest-keeper/ck-forge/releases/tag/dev">Download Keeper Forge (preview)</a> ·
+  <a href="https://github.com/contest-keeper/ck-forge/releases/latest">Download Keeper Forge</a> ·
   <a href="#how-it-fits">How it fits</a> ·
   <a href="#repositories">Repositories</a> ·
   <a href="https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
+
+## Get the apps
+
+- **Keeper Forge** (Windows and macOS): [download it](https://github.com/contest-keeper/ck-forge/releases/latest).
+  You use it to prepare and write the USB sticks.
+- **Keeper OS** (the system on the sticks): Keeper Forge downloads it from the Hub after you sign in.
+- **Keeper Hub** (the web dashboard): nothing to install, open [hub.contestkeeper.com](https://hub.contestkeeper.com).
 
 ## How it fits
 
@@ -44,7 +51,7 @@ submissions. The Hub shows every stick, follows Codeforces and vJudge contests, 
 the stick events, and lets organizers send sticks messages and commands.
 
 Known limits: nothing has been tested end to end on real contest hardware, Kilonova is not watched, there is
-no production Hub yet, and Keeper Forge can only be downloaded as an unsigned preview of `develop`.
+no production Hub yet, and the Keeper Forge installer is not code-signed yet.
 
 Limits of what it can show: whoever holds a stick can forge its reports, a contestant who never logs in on the stick is
 not compared, and a submission from another device is only noticed when the judge lists it. A missing warning does not
@@ -56,8 +63,8 @@ them with contestants.
 
 ## Get started
 
-- Organizers: deploy the Hub with [ck-infra](https://github.com/contest-keeper/ck-infra), then install the
-  [Keeper Forge preview](https://github.com/contest-keeper/ck-forge/blob/develop/README.md#download).
+- Organizers: deploy the Hub with [ck-infra](https://github.com/contest-keeper/ck-infra), then install
+  [Keeper Forge](https://github.com/contest-keeper/ck-forge/releases/latest).
 - Contributors: read the [contribution guide](https://github.com/contest-keeper/.github/blob/main/CONTRIBUTING.md)
   and the [code conventions](https://github.com/contest-keeper/.github/tree/main/conventions).
 - Vulnerabilities: use the [security policy](https://github.com/contest-keeper/.github/blob/main/SECURITY.md).
