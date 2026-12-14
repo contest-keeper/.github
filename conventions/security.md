@@ -11,7 +11,9 @@ Contest Keeper watches contestants, so it must be careful with what it collects 
 
 ## Personal data
 
-- Collect the minimum: stick id, platform username, times, submission fingerprints.
+- Collect the minimum the organizer needs and write down every item in the privacy notice. Submissions are stored
+  as fingerprints, never as source code. Anything beyond that (screen recording, web history, messages) is an
+  organizer setting and is listed in the notice.
 - Recordings stay on the stick unless the organizer turns upload on.
 - Logs show usernames only at `debug` level, and never in public bug reports.
 
@@ -29,7 +31,8 @@ Contest Keeper watches contestants, so it must be careful with what it collects 
 ## Dependencies
 
 - `cargo deny` checks licenses and known vulnerabilities on every PR; Dependabot opens update PRs.
-- Lock files are committed. GitHub Actions are pinned to a major version and updated by Dependabot.
+- Lock files are committed. GitHub Actions are pinned to a full commit SHA with the version in a comment, and updated by Dependabot. A
+  reusable workflow of this organization is called by SHA too, not by `@main`, in the workflows that release or deploy.
 
 ## Reporting
 
