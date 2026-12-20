@@ -24,6 +24,7 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Installs the toolchain pinned in rust-toolchain.toml, once, instead of a floating stable
@@ -69,6 +70,7 @@ jobs:
 
   deny:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # A prebuilt binary instead of the action, which builds a Docker image on every run.
@@ -76,3 +78,7 @@ jobs:
         with:
           tool: cargo-deny
       - run: cargo deny --all-features check
+        env:
+          # cargo-deny only runs cargo metadata, so the runner's stable will do; without this the
+          # rustup proxy downloads the toolchain pinned in rust-toolchain.toml first.
+          RUSTUP_TOOLCHAIN: stable
