@@ -23,15 +23,7 @@ and flags submissions that did not come from a contest machine.
 
 ## How it fits
 
-```mermaid
-flowchart LR
-    Forge["Keeper Forge"] -->|writes| Stick["USB stick<br/>Keeper OS + ck-agent"]
-    Forge -->|registers sticks| Hub["Keeper Hub"]
-    Stick -->|signed reports| Hub
-    Hub -->|commands| Stick
-    Stick -->|submissions| Judge["Judge<br/>Codeforces, vJudge"]
-    Judge -->|submission list| Hub
-```
+<p align="center"><img src="how-it-fits.svg" width="100%" alt="Keeper Forge writes the USB sticks and registers them with Keeper Hub. Each stick sends signed reports to the Hub and gets commands back. Contestants submit to the judge, and the Hub reads the judge's submission list to compare."></p>
 
 ## Repositories
 
@@ -50,8 +42,8 @@ Work in progress. Today a stick reports heartbeats and the contestant's Codeforc
 submissions. The Hub shows every stick, follows Codeforces and vJudge contests, matches their submissions to
 the stick events, and lets organizers send sticks messages and commands.
 
-Known limits: nothing has been tested end to end on real contest hardware, Kilonova is not watched, there is
-no production Hub yet, and the Keeper Forge installer is not code-signed yet.
+Known limits: nothing has been tested end to end on real contest hardware, Kilonova is not watched, and
+the Keeper Forge installer is not code-signed yet.
 
 Limits of what it can show: whoever holds a stick can forge its reports, a contestant who never logs in on the stick is
 not compared, and a submission from another device is only noticed when the judge lists it. A missing warning does not
