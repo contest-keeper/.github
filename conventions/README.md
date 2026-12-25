@@ -8,7 +8,6 @@ These apply to every Contest Keeper repository. Git, PR and release rules are in
 | [rust.md](rust.md) | Rust code: layout, errors, async, logging, lints |
 | [web.md](web.md) | TypeScript and Svelte: dashboard, extension, Forge window |
 | [api.md](api.md) | HTTP API, events between stick and hub, compatibility |
-| [database.md](database.md) | PostgreSQL schema and migrations |
 | [system.md](system.md) | Shell scripts, systemd units and the image patch |
 | [testing.md](testing.md) | What to test and how |
 | [agents.md](agents.md) | House rules for people and agents (copied into each `AGENTS.md`) |
