@@ -12,7 +12,7 @@ buries the code. Every test must earn its place: if it would not catch a real mi
 - One test per behaviour. Don't write many near-identical tests: use a table of cases inside one test.
 - **Pure logic** (rules, parsing, matching, signing): unit tests next to the code.
 - **Boundaries** (HTTP handlers, database, ICAP, file formats): a few integration tests in `tests/`, against
-  a real PostgreSQL (container in CI), never a mock database.
+  a real Cosmos DB emulator (container in CI), never a mock database.
 - **Whole system** (stick boots, reports, Hub matches): the VM test in `ck-os`; run locally, not in CI,
   because it needs the contest image.
 - Every bug fix comes with a test that fails without the fix.
@@ -83,7 +83,7 @@ Tests that need an outside resource (a database, `qemu`, a signing tool) must ne
 
 - Without the resource, the test prints why it was skipped and returns.
 - When the matching `<NAME>_REQUIRED=1` variable is set, a missing resource is a **failure**. CI sets it
-  (for example `CK_TEST_DATABASE_REQUIRED=1` next to `CK_TEST_DATABASE_URL`) and starts the resource as a service.
+  (for example `CK_TEST_COSMOS_REQUIRED=1` next to `CK_TEST_COSMOS_ENDPOINT`) and starts the resource as a service.
 - Put the check in one helper per crate so every test skips or fails the same way.
 - Slow or hardware tests use `#[ignore = "reason"]` and are run on purpose.
 
